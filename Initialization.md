@@ -1,1 +1,3 @@
-Welcome to the steam-auth wiki!
+Currently there are only two types of connection:
+- DLL
+- Project
