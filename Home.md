@@ -136,4 +136,12 @@ When the class is initialized, the `login.Session` argument is passed.
 `AuthenticatorLinker linker = new AuthenticatorLinker(login.Session);`
  
 
-> ⚠️ **Important!** ⚠️ To enable Steam Guard,**user account must have a phone number** associated with it.
+> ⚠️ **Important!** ⚠️ To enable Steam Guard,**user account must have a phone number** associated with it. When adding Steam Guard, an **SMS** code will be sent to the **user's phone**.
+>
+> <sub>Everything is fine, there is a check on the phone.</sub>
+
+In AuthenticatorLinker we need 2 functions:
+* `AddAuthenticator`
+* `FinalizeAddAuthenticator`
+
+
