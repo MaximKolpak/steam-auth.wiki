@@ -42,4 +42,4 @@ Function `DoLogin()` which is used in the class `UserLogin` returns parameter [`
 
 `LoginResult response = login.DoLogin();`
 
-If `**response**`
+If **`response`**
