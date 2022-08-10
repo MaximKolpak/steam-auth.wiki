@@ -36,7 +36,12 @@ During authorization on Steam, it may require various account confirmations.
 
 * `NeedCaptcha`
 > This response sends a link to the captcha image. If this **`response`** is received, then a unique text is received in CaptchaGID. 
+> 
 > To get a link use: **`APIEndpoints.COMMUNITY_BASE + "/public/captcha.php?gid=" + login.CaptchaGID`**
+>
+> Then you need to pass the code from the image to **`CaptchaText`**
+>
+> `login.CaptchaText = captchaText;` **`captchaText`** - сode from the picture
 * `Need2FA`
 * `NeedEmail`
 
