@@ -39,3 +39,7 @@ During authorization on Steam, it may require various account confirmations.
 * `NeedEmail`
 
 Function `DoLogin()` which is used in the class `UserLogin` returns parameter [`LoginResult`](https://github.com/MaximKolpak/steam-auth/wiki/LoginResult)
+
+`LoginResult response = login.DoLogin();`
+
+If `**response**`
