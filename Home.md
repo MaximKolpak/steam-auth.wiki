@@ -146,8 +146,8 @@ In AuthenticatorLinker we need 2 functions:
 
 ## AddAuthenticator
 
-Can be executed after [`Login`](#addauthenticator)
+Can be executed after [`Login`](/MaximKolpak/steam-auth/wiki#addauthenticator)
 
 ## FinalizeAddAuthenticator
 
-Can be executed after [`AddAuthenticator`](#login)
+Can be executed after [`AddAuthenticator`](/MaximKolpak/steam-auth/wiki#login)
