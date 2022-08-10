@@ -154,7 +154,7 @@ Can be executed after [`Login`](/MaximKolpak/steam-auth/wiki#login)
 
 Function **`linker.AddAuthenticator();`** tries to connect **Steam Guard** to the account if possible. 
 
-Function returns [**`LinkResult`**](https://github.com/MaximKolpak/steam-auth/wiki/LinkResult).
+Function returns [**`AuthenticatorLinker.LinkResult`**](https://github.com/MaximKolpak/steam-auth/wiki/LinkResult).
 
 ```cs
 AuthenticatorLinker.LinkResult result = linker.AddAuthenticator();
@@ -184,3 +184,21 @@ File.WriteAllText(fileName, sgFile);
 ## FinalizeAddAuthenticator
 
 Can be executed after [`AddAuthenticator`](/MaximKolpak/steam-auth/wiki#addauthenticator)
+
+Function **`linker.FinalizeAddAuthenticator(smscode);`** confirms the account. 
+
+The phone number specified in **Steam** should receive a code that must be specified in **`smscode`**
+
+Function returns [**`AuthenticatorLinker.FinalizeResult`**](#).
+
+```cs
+AuthenticatorLinker.FinalizeResult result = linker.FinalizeAddAuthenticator(smscode);
+```
+
+### Example
+
+```cs
+AuthenticatorLinker.FinalizeResult result = linker.FinalizeAddAuthenticator(smscode);
+if (result != AuthenticatorLinker.FinalizeResult.Success)
+     Console.WriteLine("Unable to finalize authenticator: " + result);
+```
