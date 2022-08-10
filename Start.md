@@ -13,6 +13,8 @@ To work with Steam Guard and confirm trades, you need to log in for further acti
 
 For this we use the class `UserLogin`
 
+`new UserLogin(username:string, password:string)`
+
 ### Example
 
 ```cs
