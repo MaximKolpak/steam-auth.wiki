@@ -31,3 +31,9 @@ UserLogin login = new UserLogin(username, password);
 ```
 
 ## Login
+
+During authorization on Steam, it may require various account confirmations.
+
+* `NeedCaptcha`
+* `Need2FA`
+* `NeedEmail`
