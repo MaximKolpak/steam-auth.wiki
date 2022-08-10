@@ -170,6 +170,8 @@ if (result != AuthenticatorLinker.LinkResult.AwaitingFinalization)
      Console.WriteLine("Failed to add authenticator: " + result);
 ```
 
+If we have the `AuthenticatorLinker.LinkResult.AwaitingFinalization` status, this means that a code has been sent to the phone number. But before that, you will need to **save** the **file** with the **session**.
+
 ## FinalizeAddAuthenticator
 
 Can be executed after [`AddAuthenticator`](/MaximKolpak/steam-auth/wiki#addauthenticator)
