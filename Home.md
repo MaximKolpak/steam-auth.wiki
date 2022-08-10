@@ -124,3 +124,5 @@ while ((response = login.DoLogin()) != LoginResult.LoginOkay)
      }
 }
 ```
+
+# Add Steam Guard
