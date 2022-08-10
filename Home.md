@@ -152,7 +152,7 @@ Can be executed after [`Login`](/MaximKolpak/steam-auth/wiki#login)
 
 Function **`linker.AddAuthenticator();`** tries to connect **Steam Guard** to the account if possible. 
 
-Function returns **`LinkResult`**.
+Function returns [**`LinkResult`**](https://github.com/MaximKolpak/steam-auth/wiki/LinkResult).
 
 ```cs
 LinkResult result = linker.AddAuthenticator();
