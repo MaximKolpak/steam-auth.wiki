@@ -15,6 +15,10 @@ For this we use the class `UserLogin`
 
 `new UserLogin(username:string, password:string)`
 
+* `username:string` - Credentials for Steam
+* `password:string` - Credentials for Steam
+
+
 ### Example
 
 ```cs
