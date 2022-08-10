@@ -150,7 +150,11 @@ In AuthenticatorLinker we need 2 functions:
 
 Can be executed after [`Login`](/MaximKolpak/steam-auth/wiki#login)
 
-Function **`linker.AddAuthenticator();`** tries to connect **Steam Guard** to the account if possible <sub>(If the phone number is linked to the account)</sub>. Function returns **`LinkResult`**.
+Function **`linker.AddAuthenticator();`** tries to connect **Steam Guard** to the account if possible 
+
+<sub>(If the phone number is linked to the account)</sub>
+
+Function returns **`LinkResult`**.
 
 ```cs
 LinkResult result = linker.AddAuthenticator();
