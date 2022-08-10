@@ -11,7 +11,7 @@ The connection is made in the following way:
 
 To work with Steam Guard and confirm trades, you need to log in for further actions.
 
-For this we use the class `[UserLogin]`(https://github.com/geel9/SteamAuth/blob/master/SteamAuth/UserLogin.cs)
+For this we use the class [`UserLogin`](https://github.com/geel9/SteamAuth/blob/master/SteamAuth/UserLogin.cs)
 
 `new UserLogin(username:string, password:string)`
 
