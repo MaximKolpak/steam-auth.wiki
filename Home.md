@@ -144,4 +144,8 @@ In AuthenticatorLinker we need 2 functions:
 * `AddAuthenticator`
 * `FinalizeAddAuthenticator`
 
+## AddAuthenticator
 
+## FinalizeAddAuthenticator
+
+Can be executed after [`AddAuthenticator`](/MaximKolpak/steam-auth/wiki#example-1)
