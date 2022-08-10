@@ -133,7 +133,9 @@ To do this, you need to use the [`AuthenticatorLinker`](https://github.com/Maxim
 
 When the class is initialized, the `login.Session` argument is passed.
 
-`AuthenticatorLinker linker = new AuthenticatorLinker(login.Session);`
+```cs
+AuthenticatorLinker linker = new AuthenticatorLinker(login.Session);
+```
  
 
 > ⚠️ **Important!** ⚠️ To enable Steam Guard,**user account must have a phone number** associated with it. When adding Steam Guard, an **SMS** code will be sent to the **user's phone**.
