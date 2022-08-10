@@ -189,7 +189,7 @@ Function **`linker.FinalizeAddAuthenticator(smscode);`** confirms the account.
 
 The phone number specified in **Steam** should receive a code that must be specified in **`smscode`**
 
-Function returns [**`AuthenticatorLinker.FinalizeResult`**](#).
+Function returns [**`AuthenticatorLinker.FinalizeResult`**](https://github.com/MaximKolpak/steam-auth/wiki/FinalizeResult).
 
 ```cs
 AuthenticatorLinker.FinalizeResult result = linker.FinalizeAddAuthenticator(smscode);
