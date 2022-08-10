@@ -73,10 +73,54 @@ if(response == LoginResult.Need2FA)
      response = login.DoLogin();
 }
 ```
+
 * `NeedEmail`
+> This response means that a code was sent to the user's mail to verify the account.
+>
+> Then you need to pass the code from **mail** to **`EmailCode`**
+
+```cs
+//Attempt to login
+LoginResult response = login.DoLogin();
+
+if(response == LoginResult.NeedEmail)
+{
+     string code = Console.ReadLine(); 
+     login.EmailCode = code;
+     response = login.DoLogin();
+}
+```
 
 Function `DoLogin()` which is used in the class `UserLogin` returns parameter [`LoginResult`](https://github.com/MaximKolpak/steam-auth/wiki/LoginResult)
 
 `LoginResult response = login.DoLogin();`
 
-If **`response`**
+### Example
+
+```cs
+LoginResult response = LoginResult.BadCredentials;
+while ((response = login.DoLogin()) != LoginResult.LoginOkay)
+{
+     switch (response)
+     {
+          case LoginResult.NeedEmail:
+             Console.WriteLine("Please enter your email code: ");
+             string code = Console.ReadLine();
+             login.EmailCode = code;
+             break;
+
+          case LoginResult.NeedCaptcha:
+             System.Diagnostics.Process.Start(APIEndpoints.COMMUNITY_BASE + "/public/captcha.php?gid=" + login.CaptchaGID);
+             Console.WriteLine("Please enter captcha text: ");
+             string captchaText = Console.ReadLine();
+             login.CaptchaText = captchaText;
+             break;
+
+          case LoginResult.Need2FA:
+             Console.WriteLine("Please enter your mobile authenticator code: ");
+             code = Console.ReadLine();
+             login.TwoFactorCode = code;
+             break;
+     }
+}
+```
