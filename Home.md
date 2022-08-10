@@ -42,6 +42,20 @@ During authorization on Steam, it may require various account confirmations.
 > Then you need to pass the code from the image to **`CaptchaText`**
 >
 > `login.CaptchaText = captchaText;` **`captchaText`** - сode from the picture
+```cs
+//Attempt to login
+LoginResult response = login.DoLogin();
+
+if(response == LoginResult.NeedCaptcha)
+{
+     //Open a web browser to the captcha image
+     System.Diagnostics.Process.Start(APIEndpoints.COMMUNITY_BASE + "/public/captcha.php?gid=" + login.CaptchaGID); 
+     string captchaText = Console.ReadLine(); 
+     login.CaptchaText = captchaText;
+     response = login.DoLogin();
+}
+```
+
 * `Need2FA`
 * `NeedEmail`
 
