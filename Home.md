@@ -198,7 +198,39 @@ AuthenticatorLinker.FinalizeResult result = linker.FinalizeAddAuthenticator(smsc
 ### Example
 
 ```cs
+string smscode = Console.ReadLine();
 AuthenticatorLinker.FinalizeResult result = linker.FinalizeAddAuthenticator(smscode);
+
 if (result != AuthenticatorLinker.FinalizeResult.Success)
      Console.WriteLine("Unable to finalize authenticator: " + result);
+```
+
+## Example Adding Guard
+
+```cs
+AuthenticatorLinker linker = new AuthenticatorLinker(login.Session);
+
+var result = linker.AddAuthenticator();
+if (result != AuthenticatorLinker.LinkResult.AwaitingFinalization)
+{
+     Console.WriteLine("Failed to add authenticator: " + result);
+     return;
+}
+
+string sgFile = JsonConvert.SerializeObject(linker.LinkedAccount, Formatting.Indented);
+
+//linker.LinkedAccount.AccountName -- return string name account
+string fileName = linker.LinkedAccount.AccountName + ".maFile";
+File.WriteAllText(fileName, sgFile);
+
+string smscode = Console.ReadLine();
+AuthenticatorLinker.FinalizeResult resultFinal = linker.FinalizeAddAuthenticator(smscode);
+
+if (resultFinal != AuthenticatorLinker.FinalizeResult.Success)
+{
+     Console.WriteLine("Unable to finalize authenticator: " + result);
+     return;
+}
+
+Console.WriteLine("Account added successfully");
 ```
