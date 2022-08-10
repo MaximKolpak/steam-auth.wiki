@@ -126,3 +126,14 @@ while ((response = login.DoLogin()) != LoginResult.LoginOkay)
 ```
 
 # Add Steam Guard
+
+After `LoginResult` returned `LoginOkay`, you can connect **Steam Guard** to this account with saving the cipher key.
+
+To do this, you need to use the [`AuthenticatorLinker`](https://github.com/MaximKolpak/steam-auth/blob/main/SteamAuth/AuthenticatorLinker.cs) class.
+
+When the class is initialized, the `login.Session` argument is passed.
+
+`AuthenticatorLinker linker = new AuthenticatorLinker(login.Session);`
+ 
+
+> ⚠️ **Important!** ⚠️ To enable Steam Guard,**user account must have a phone number** associated with it.
