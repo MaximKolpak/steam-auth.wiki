@@ -178,6 +178,7 @@ If we have the **`AuthenticatorLinker.LinkResult.AwaitingFinalization`** status,
 string sgFile = JsonConvert.SerializeObject(linker.LinkedAccount, Formatting.Indented);
 
 //linker.LinkedAccount.AccountName -- return string name account
+//File extension optional ".maFile"
 string fileName = linker.LinkedAccount.AccountName + ".maFile";
 File.WriteAllText(fileName, sgFile);
 ```
