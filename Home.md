@@ -155,7 +155,17 @@ Function **`linker.AddAuthenticator();`** tries to connect **Steam Guard** to th
 Function returns [**`LinkResult`**](https://github.com/MaximKolpak/steam-auth/wiki/LinkResult).
 
 ```cs
-LinkResult result = linker.AddAuthenticator();
+AuthenticatorLinker.LinkResult result = linker.AddAuthenticator();
+```
+
+### Example
+
+```cs
+AuthenticatorLinker linker = new AuthenticatorLinker(login.Session);
+
+var result = linker.AddAuthenticator();
+if (result != AuthenticatorLinker.LinkResult.AwaitingFinalization)
+     Console.WriteLine("Failed to add authenticator: " + result);
 ```
 
 ## FinalizeAddAuthenticator
