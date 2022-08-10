@@ -42,6 +42,7 @@ During authorization on Steam, it may require various account confirmations.
 > Then you need to pass the code from the image to **`CaptchaText`**
 >
 > `login.CaptchaText = captchaText;` **`captchaText`** - сode from the picture
+
 ```cs
 //Attempt to login
 LoginResult response = login.DoLogin();
@@ -57,6 +58,21 @@ if(response == LoginResult.NeedCaptcha)
 ```
 
 * `Need2FA`
+> This answer means that Steam Guard is enabled on this account and it asks to code.
+>
+> Then you need to pass the code from **Steam Guard** to **`TwoFactorCode`**
+
+```cs
+//Attempt to login
+LoginResult response = login.DoLogin();
+
+if(response == LoginResult.Need2FA)
+{
+     string code = Console.ReadLine(); 
+     login.TwoFactorCode = code;
+     response = login.DoLogin();
+}
+```
 * `NeedEmail`
 
 Function `DoLogin()` which is used in the class `UserLogin` returns parameter [`LoginResult`](https://github.com/MaximKolpak/steam-auth/wiki/LoginResult)
