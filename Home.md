@@ -148,4 +148,4 @@ In AuthenticatorLinker we need 2 functions:
 
 ## FinalizeAddAuthenticator
 
-Can be executed after [`AddAuthenticator`](/MaximKolpak/steam-auth/wiki#example-1)
+Can be executed after [`AddAuthenticator`](wiki#addauthenticator)
