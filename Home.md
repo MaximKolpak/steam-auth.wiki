@@ -38,4 +38,4 @@ During authorization on Steam, it may require various account confirmations.
 * `Need2FA`
 * `NeedEmail`
 
-Function `DoLogin()` which is used in the class `UserLogin` returns parameter `LoginResult`
+Function `DoLogin()` which is used in the class `UserLogin` returns parameter [`LoginResult`](https://github.com/MaximKolpak/steam-auth/wiki/LoginResult)
