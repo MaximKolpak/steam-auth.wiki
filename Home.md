@@ -146,6 +146,8 @@ In AuthenticatorLinker we need 2 functions:
 
 ## AddAuthenticator
 
+Can be executed after [`Login`](#addauthenticator)
+
 ## FinalizeAddAuthenticator
 
-Can be executed after [`AddAuthenticator`](#addauthenticator)
+Can be executed after [`AddAuthenticator`](#login)
