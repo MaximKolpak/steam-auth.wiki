@@ -142,6 +142,8 @@ AuthenticatorLinker linker = new AuthenticatorLinker(login.Session);
 >
 > <sub>Everything is fine, there is a check on the phone.</sub>
 
+During the execution of the function, you will need to save the file with the key and session
+
 In AuthenticatorLinker we need 2 functions:
 * `AddAuthenticator`
 * `FinalizeAddAuthenticator`
@@ -153,8 +155,6 @@ Can be executed after [`Login`](/MaximKolpak/steam-auth/wiki#login)
 Function **`linker.AddAuthenticator();`** tries to connect **Steam Guard** to the account if possible. 
 
 Function returns [**`LinkResult`**](https://github.com/MaximKolpak/steam-auth/wiki/LinkResult).
-
-During the execution of the function, you will need to save the file with the key and session
 
 ```cs
 AuthenticatorLinker.LinkResult result = linker.AddAuthenticator();
