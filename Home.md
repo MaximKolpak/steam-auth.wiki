@@ -170,8 +170,17 @@ if (result != AuthenticatorLinker.LinkResult.AwaitingFinalization)
      Console.WriteLine("Failed to add authenticator: " + result);
 ```
 
-If we have the `AuthenticatorLinker.LinkResult.AwaitingFinalization` status, this means that a code has been sent to the phone number. But before that, you will need to **save** the **file** with the **session**.
+If we have the **`AuthenticatorLinker.LinkResult.AwaitingFinalization`** status, this means that a code has been sent to the phone number. But before that, you will need to save a file with these data: **`linker.LinkedAccount`**
 
+**`linker.LinkedAccount`** Prepared for JSON serialization. Therefore, I recommend installing the [Newtonsoft.Json](https://github.com/JamesNK/Newtonsoft.Json) library
+
+```cs
+string sgFile = JsonConvert.SerializeObject(linker.LinkedAccount, Formatting.Indented);
+
+//linker.LinkedAccount.AccountName -- return string name account
+string fileName = linker.LinkedAccount.AccountName + ".maFile";
+File.WriteAllText(fileName, sgFile);
+```
 ## FinalizeAddAuthenticator
 
 Can be executed after [`AddAuthenticator`](/MaximKolpak/steam-auth/wiki#addauthenticator)
