@@ -6,3 +6,5 @@ Currently there are only two types of connection:
 
 The connection is made in the following way:
 `import SteamAuth;`
+
+# Authorization
