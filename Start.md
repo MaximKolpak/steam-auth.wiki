@@ -37,3 +37,5 @@ During authorization on Steam, it may require various account confirmations.
 * `NeedCaptcha`
 * `Need2FA`
 * `NeedEmail`
+
+Function `DoLogin()` which is used in the class `UserLogin` returns parameter `LoginResult`
